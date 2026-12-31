@@ -8,7 +8,9 @@ const pathname = Astro.url.pathname;
 const cleanPath = pathname.endsWith('/') && pathname.length > 1 ? pathname.slice(0, -1) : pathname;
 const hrefStr = String(href);
 const cleanHref = hrefStr.endsWith('/') && hrefStr.length > 1 ? hrefStr.slice(0, -1) : hrefStr;
-const isActive = cleanHref === cleanPath;
+const isActive =
+	cleanHref === cleanPath ||
+	(cleanHref === '/' && cleanPath.startsWith('/blog/'));
 
 ---
 
