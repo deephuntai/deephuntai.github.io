@@ -1,8 +1,8 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseHead from '../components/BaseHead.astro';
-import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
 
 export async function getStaticPaths() {
 	const pages = await getCollection('pages');
@@ -20,12 +20,42 @@ const { Content } = await render(page);
 <html lang="en">
 	<head>
 		<BaseHead title={page.data.title} description={page.data.description} />
+		<style>
+			main {
+				width: calc(100% - 2em);
+				max-width: 100%;
+				margin: 0;
+			}
+			.prose {
+				width: 720px;
+				max-width: calc(100% - 2em);
+				margin: auto;
+				padding: 1em;
+				color: rgb(var(--gray-dark));
+			}
+			.title {
+				margin-bottom: 1em;
+				padding: 1em 0;
+				text-align: center;
+				line-height: 1;
+			}
+			.title h1 {
+				margin: 0 0 0.5em 0;
+			}
+		</style>
 	</head>
 	<body>
 		<Header />
-		<main style="width: 720px; max-width: calc(100% - 2em); margin: auto; padding: 3em 1em;">
-			<h1>{page.data.title}</h1>
-			<Content />
+		<main>
+			<article>
+				<div class="prose">
+					<div class="title">
+						<h1>{page.data.title}</h1>
+						<hr />
+					</div>
+					<Content />
+				</div>
+			</article>
 		</main>
 		<Footer />
 	</body>
