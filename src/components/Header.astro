@@ -52,10 +52,17 @@ const headerPages = allPages
 	h2 a.active {
 		text-decoration: none;
 	}
-	nav {
+		nav {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
+		position: relative;
+	}
+	.internal-links {
+		position: absolute;
+		left: 50%;
+		transform: translateX(-50%);
+		display: flex;
 	}
 	nav a {
 		padding: 1em 0.5em;
@@ -67,13 +74,10 @@ const headerPages = allPages
 		text-decoration: none;
 		border-bottom-color: var(--accent);
 	}
-	.social-links,
-	.social-links a {
-		display: flex;
-	}
 	@media (max-width: 720px) {
-		.social-links {
-			display: none;
+		.internal-links {
+			position: static;
+			transform: none;
 		}
 	}
 </style>
