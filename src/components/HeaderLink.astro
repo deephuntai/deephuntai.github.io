@@ -5,9 +5,11 @@ type Props = HTMLAttributes<'a'>;
 
 const { href, class: className, ...props } = Astro.props;
 const pathname = Astro.url.pathname.replace(import.meta.env.BASE_URL, '');
-const cleanPath = pathname.replace(/\/$/, '') || '/';
-const cleanHref = String(href).replace(/\/$/, '') || '/';
+const cleanPath = pathname.endsWith('/') && pathname.length > 1 ? pathname.slice(0, -1) : pathname;
+const hrefStr = String(href);
+const cleanHref = hrefStr.endsWith('/') && hrefStr.length > 1 ? hrefStr.slice(0, -1) : hrefStr;
 const isActive = cleanHref === cleanPath;
+
 
 ---
 
