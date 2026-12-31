@@ -1,0 +1,49 @@
+backend:
+  name: github
+  repo: deephuntai/deephuntai.github.io
+  branch: main
+
+media_folder: src/assets/images
+public_folder: ../../assets/images
+
+collections:
+  - name: blog
+    label: Статьи и обзоры
+    label_singular: Публикацию
+    folder: src/content/blog
+    create: true
+    slug: "{{slug}}"
+    extension: md
+    format: frontmatter
+    fields:
+      - { label: "Заголовок (H1 и Title)", name: "title", widget: "string", required: true }
+      - { label: "SEO-описание (Description)", name: "description", widget: "text", required: true }
+      - label: "Рубрика (раздел меню)"
+        name: "category"
+        widget: "select"
+        options:
+          - { label: "News (Новости)", value: "news" }
+          - { label: "AI Reviews (Обзоры)", value: "reviews" }
+          - { label: "Guides (Гайды)", value: "guides" }
+        default: "news"
+      - { label: "Дата публикации", name: "pubDate", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false }
+      - { label: "Дата обновления", name: "updatedDate", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, required: false }
+      - { label: "Обложка статьи", name: "heroImage", widget: "image", required: false }
+      - { label: "Текст публикации", name: "body", widget: "markdown" }
+
+  - name: pages
+    label: Страницы (About, Rules и др.)
+    label_singular: Страницу
+    folder: src/content/pages
+    create: true
+    slug: "{{slug}}"
+    extension: md
+    format: frontmatter
+    fields:
+      - { label: "Название в меню", name: "menuTitle", widget: "string", required: true }
+      - { label: "SEO-заголовок страницы (H1)", name: "title", widget: "string", required: true }
+      - { label: "SEO-описание (Description)", name: "description", widget: "text", required: true }
+      - { label: "Показывать в верхнем меню", name: "showInHeader", widget: "boolean", default: true }
+      - { label: "Показывать в футере (подвале)", name: "showInFooter", widget: "boolean", default: false }
+      - { label: "Порядок сортировки (1, 2, 3...)", name: "order", widget: "number", default: 10 }
+      - { label: "Текст страницы", name: "body", widget: "markdown" }
