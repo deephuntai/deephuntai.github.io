@@ -3,6 +3,7 @@ title: 'AI Listened to Dolphins — What Did It Actually Hear?'
 description: 'Scientists trained machine learning models on thousands of underwater recordings to decode dolphin whistles and clicks. Here is what AI actually uncovered—and why it is not translation yet.'
 pubDate: 'Dec 30 2026'
 heroImage: '../../assets/Dolphin.png'
+heroImageAlt: 'A dolphin swimming underwater beside a glowing blue sound waveform, with the word "Decoded?" overlaid'
 ---
 
 <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px; margin-bottom: 2rem;">

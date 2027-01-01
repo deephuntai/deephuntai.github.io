@@ -5,7 +5,7 @@ import BaseHead from '../../components/BaseHead.astro';
 import Footer from '../../components/Footer.astro';
 import FormattedDate from '../../components/FormattedDate.astro';
 import Header from '../../components/Header.astro';
-import { SITE_TITLE } from '../../consts';
+import { CATEGORY_LABELS } from '../../consts';
 
 export async function getStaticPaths() {
 	const posts = await getCollection('blog');
@@ -25,30 +25,26 @@ export async function getStaticPaths() {
 }
 
 const { category, posts } = Astro.props;
-const categoryNames: Record<string, string> = {
-	news: 'News',
-	reviews: 'AI Reviews',
-	guides: 'Guides',
-};
+const categoryName = CATEGORY_LABELS[category] ?? category;
 ---
 
 <!doctype html>
 <html lang="en">
 	<head>
 		<BaseHead
-			title={`${categoryNames[category]} — ${SITE_TITLE}`}
-			description={`Latest ${categoryNames[category].toLowerCase()} and articles on ${SITE_TITLE}`}
+			title={categoryName}
+			description={`Latest ${categoryName.toLowerCase()} and articles on artificial intelligence — DeepHunt AI`}
 		/>
 		<style>
 			main {
 				width: 960px;
 			}
 			.category-title {
-    font-size: 1.5rem;
-    margin: 0 0 1.5rem 0;
-    text-align: center;
-    color: rgb(var(--gray-dark));
-}
+				font-size: 1.5rem;
+				margin: 0 0 1.5rem 0;
+				text-align: center;
+				color: rgb(var(--gray-dark));
+			}
 			ul {
 				display: flex;
 				flex-wrap: wrap;
@@ -91,7 +87,7 @@ const categoryNames: Record<string, string> = {
 				margin: 0;
 				color: rgb(var(--gray));
 			}
-			ul li a:hover h4,
+			ul li a:hover h2,
 			ul li a:hover .date {
 				color: rgb(var(--accent));
 			}
@@ -119,15 +115,20 @@ const categoryNames: Record<string, string> = {
 		<Header />
 		<main>
 			<section>
-				<h1 class="category-title">{categoryNames[category]}</h1>
+				<h1 class="category-title">{categoryName}</h1>
 				<ul>
 					{posts.map((post) => (
 						<li>
 							<a href={`/blog/${post.id}/`}>
 								{post.data.heroImage && (
-									<Image width={720} height={360} src={post.data.heroImage} alt="" />
+									<Image
+										width={720}
+										height={360}
+										src={post.data.heroImage}
+										alt={post.data.heroImageAlt || post.data.title}
+									/>
 								)}
-								<h4 class="title">{post.data.title}</h4>
+								<h2 class="title">{post.data.title}</h2>
 								<p class="date">
 									<FormattedDate date={post.data.pubDate} />
 								</p>

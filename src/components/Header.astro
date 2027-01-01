@@ -1,18 +1,12 @@
 ---
 import { getCollection } from 'astro:content';
-import { SITE_TITLE } from '../consts';
+import { CATEGORY_LABELS, SITE_TITLE } from '../consts';
 import HeaderLink from './HeaderLink.astro';
 
 const allPosts = await getCollection('blog');
 const allPages = await getCollection('pages');
 
-const categoryLabels: Record<string, string> = {
-	news: 'News',
-	reviews: 'AI Reviews',
-	guides: 'Guides',
-};
-
-const activeCategories = Object.keys(categoryLabels).filter((cat) =>
+const activeCategories = Object.keys(CATEGORY_LABELS).filter((cat) =>
 	allPosts.some((post) => (post.data.category || 'news') === cat)
 );
 
@@ -23,11 +17,11 @@ const headerPages = allPages
 
 <header>
 	<nav>
-		<h2><a href="/">{SITE_TITLE}</a></h2>
+		<p class="site-title"><a href="/">{SITE_TITLE}</a></p>
 		<div class="internal-links">
 			<HeaderLink href="/">Blog</HeaderLink>
 			{activeCategories.map((cat) => (
-				<HeaderLink href={`/category/${cat}`}>{categoryLabels[cat]}</HeaderLink>
+				<HeaderLink href={`/category/${cat}`}>{CATEGORY_LABELS[cat]}</HeaderLink>
 			))}
 			{headerPages.map((page) => (
 				<HeaderLink href={`/${page.id}`}>{page.data.menuTitle}</HeaderLink>
@@ -39,23 +33,21 @@ const headerPages = allPages
 <style>
 :global(html) {
 		scrollbar-gutter: stable;
-	}
+}
 	header {
 		margin: 0;
 		padding: 0 1em;
 		background: white;
 		box-shadow: 0 2px 8px rgba(var(--black), 5%);
 	}
-	h2 {
+	.site-title {
 		margin: 0;
 		font-size: 1em;
 	}
-
-	h2 a,
-	h2 a.active {
+	.site-title a {
 		text-decoration: none;
 	}
-		nav {
+	nav {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
